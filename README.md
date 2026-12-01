@@ -8,7 +8,7 @@ Personal portfolio site introducing myself and showcasing projects I've worked o
 - [TypeScript](https://www.typescriptlang.org/) (strict)
 - [Tailwind CSS](https://tailwindcss.com/) v4 (via `@tailwindcss/vite`)
 - [Vite](https://vitejs.dev/) build tooling
-- [`@sveltejs/adapter-cloudflare`](https://kit.svelte.dev/docs/adapter-cloudflare) for deployment
+- [`@sveltejs/adapter-cloudflare`](https://svelte.dev/docs/kit/adapter-cloudflare) for deployment to Cloudflare Workers
 
 ## Prerequisites
 
@@ -45,9 +45,8 @@ The dev server starts on Vite's default port. Visiting `/` redirects to `/zh-tw`
 src/
 ├── routes/
 │   ├── +layout.svelte
-│   ├── +page.server.ts        # root: redirects, locale + theme detection,
-│   │                          # fetches posts from docfunc.com/api/posts
-│   └── [locale]/              # all localized pages
+│   ├── +page.server.ts        # root: redirects to the preferred locale
+│   └── [locale]/              # all localized pages (locale + theme detection)
 ├── lang/                      # statically-typed translation objects
 │   ├── en/                    # English translations
 │   ├── ja/                    # Japanese translations
@@ -104,4 +103,12 @@ Tabs for indentation, single quotes, no trailing commas, 100-character print wid
 
 ## Deployment
 
-Built with `@sveltejs/adapter-cloudflare` for deployment to Cloudflare Page.
+Built with `@sveltejs/adapter-cloudflare` and deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) with Static Assets. The Worker is configured in [`wrangler.jsonc`](./wrangler.jsonc).
+
+```bash
+pnpm run build
+pnpm exec wrangler dev     # run the built Worker locally
+pnpm exec wrangler deploy  # deploy to Cloudflare
+```
+
+Automatic deployments on push are handled by Cloudflare Workers Builds (build command: `pnpm run build`, deploy command: `pnpm exec wrangler deploy`).
