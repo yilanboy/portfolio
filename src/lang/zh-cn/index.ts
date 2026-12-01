@@ -5,7 +5,6 @@ import experience from "./experience.js";
 import skill from "./skill.js";
 import about from "./about.js";
 import footer from "./footer.js";
-import post from "./post.js";
 
 export default {
   header: header,
@@ -15,5 +14,4 @@ export default {
   skill: skill,
   about: about,
   footer: footer,
-  post: post,
 };

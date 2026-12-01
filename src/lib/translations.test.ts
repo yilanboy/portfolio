@@ -12,7 +12,6 @@ const expectedSections = [
   "skill",
   "about",
   "footer",
-  "post",
 ] as const;
 
 describe("translations", () => {
@@ -135,7 +134,7 @@ describe("translations", () => {
   });
 
   it("every locale defines section_title with valid string and highlight tags across sections", () => {
-    const sectionsWithTitle = ["about", "experience", "post", "project", "skill"] as const;
+    const sectionsWithTitle = ["about", "experience", "project", "skill"] as const;
 
     for (const locale of allLocales) {
       for (const section of sectionsWithTitle) {

@@ -10,7 +10,6 @@
   import ArrowUp from "@lucide/svelte/icons/arrow-up";
   import { fade } from "svelte/transition";
   import type { PageServerData } from "./$types";
-  import Posts from "#lib/components/sections/Posts.svelte";
 
   interface Props {
     data: PageServerData;
@@ -57,8 +56,6 @@
     <Introduction locale={data.locale} />
 
     <Project locale={data.locale} />
-
-    <Posts locale={data.locale} posts={data.posts} />
 
     <Experience locale={data.locale} />
 
