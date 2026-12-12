@@ -158,7 +158,7 @@ describe("translations", () => {
   });
 
   it("every locale defines all project entries with name and description containing highlights", () => {
-    const projectKeys = ["blog", "note", "slide"] as const;
+    const projectKeys = ["blog", "note", "vocabulary", "preview"] as const;
 
     for (const locale of allLocales) {
       const project = translations[locale].project;

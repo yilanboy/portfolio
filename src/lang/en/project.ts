@@ -15,11 +15,19 @@ export default {
       "they will be recorded here. " +
       "I hope it can help those in need, and everyone is welcome to provide comments and suggestions!",
   },
-  slide: {
-    name: "Slide",
+  vocabulary: {
+    name: "Vocabulary",
     description:
-      "After studying, <hl>there is nothing more fun than sharing your new knowledge with others</hl>. " +
-      "I often share various techniques and knowledge friends and learn from them. Everyone is welcome to take a look!",
+      "Vomorize is an English vocabulary learning site I built. " +
+      "Based on the <hl>Ebbinghaus forgetting curve</hl>, its <hl>spaced repetition</hl> system reminds you to review " +
+      "right before you forget, so words actually stick. No sign-up required, just start learning!",
+  },
+  preview: {
+    name: "Preview",
+    description:
+      "A <hl>PHP</hl> package I made to generate <hl>Open Graph</hl> preview images with just a few lines of code. " +
+      "No more designing an image by hand for every post. " +
+      "Generate it from the title and description, and make your shared links stand out!",
   },
   go: "Go",
 };

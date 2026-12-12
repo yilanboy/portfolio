@@ -4,7 +4,8 @@
   import RichLabel from "#lib/components/RichLabel.svelte";
   import FileEarmarkRichText from "@lucide/svelte/icons/file-text";
   import JournalText from "@lucide/svelte/icons/notebook-text";
-  import Easel from "@lucide/svelte/icons/palette";
+  import BookA from "@lucide/svelte/icons/book-a";
+  import ImageIcon from "@lucide/svelte/icons/image";
   import type { ProjectTranslation } from "#lang/type/project.type.js";
   import type { Locale } from "#lib/enums.js";
   import { translations } from "#lib/translations.js";
@@ -29,11 +30,17 @@
       iconComponent: JournalText,
       description: translation.note.description,
     },
-    slide: {
-      name: translation.slide.name,
-      url: "https://github.com/yilanboy/slide",
-      iconComponent: Easel,
-      description: translation.slide.description,
+    vocabulary: {
+      name: translation.vocabulary.name,
+      url: "https://vomorize.com",
+      iconComponent: BookA,
+      description: translation.vocabulary.description,
+    },
+    preview: {
+      name: translation.preview.name,
+      url: "https://github.com/yilanboy/preview",
+      iconComponent: ImageIcon,
+      description: translation.preview.description,
     },
   });
 </script>
@@ -46,7 +53,9 @@
     </h3>
   </div>
 
-  <div class="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-10 dark:text-neutral-50">
+  <div
+    class="mx-auto grid w-full max-w-4xl grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-16 dark:text-neutral-50"
+  >
     {#each Object.entries(steps) as [key, step] (key)}
       <Step name={step.name} url={step.url} forwardText={translation.go}>
         {#snippet icon()}
